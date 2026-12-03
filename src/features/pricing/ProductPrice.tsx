@@ -80,7 +80,7 @@ export default function ProductPrice({ pricing, size = 'card' }: ProductPricePro
         </span>
       )}
       {installments !== null && (
-        <span className={cn('font-semibold text-primary', isDetail ? 'text-sm' : 'text-xs')}>
+        <span className={cn('font-bold text-primary', isDetail ? 'text-body-lg' : 'text-body-md')}>
           {installments}
         </span>
       )}
