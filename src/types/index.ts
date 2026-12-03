@@ -41,6 +41,9 @@ export interface ProductPricing {
   /** Unidades que tiene el ERP. Solo viene con precio del ERP; sin dato, no
    *  hay tope de cantidad. */
   stock?: number;
+  /** Cuotas sin interés con Mercado Pago que el ERP habilita para el producto
+   *  ("Hasta N cuotas sin interés"). Sin cuotas, no viene. */
+  interestFreeInstallments?: number;
 }
 
 /** Base URL y clave de la API de la tienda en el ERP (de `lib/env`). */

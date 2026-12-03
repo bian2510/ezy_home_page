@@ -5,11 +5,13 @@
 //   Mercado Pago abajo; si no, un solo precio. "Sin stock" si el ERP no tiene
 //   unidades.
 // - Sin precio del ERP: "Consultar precio".
+// - Con cuotas sin interés en el ERP y stock: "Hasta N cuotas sin interés"
+//   debajo del precio (ADR-031 del ERP; antes no había cuotas, 2026-11-03).
 import type { ProductPricing } from '@/types';
 import { formatPrice } from '@/lib/formatPrice';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/cn';
-import { unavailableLabel } from './pricingUtils';
+import { installmentsLabel, unavailableLabel } from './pricingUtils';
 
 interface ProductPriceProps {
   pricing: ProductPricing;
@@ -41,6 +43,7 @@ export default function ProductPrice({ pricing, size = 'card' }: ProductPricePro
   // Pago va abajo, chico (usuario, 2026-10-28).
   const hasTransfer = pricing.transferPrice !== null;
   const mainPrice = pricing.transferPrice ?? pricing.price;
+  const installments = installmentsLabel(pricing);
 
   return (
     <div className="flex flex-col gap-1">
@@ -74,6 +77,11 @@ export default function ProductPrice({ pricing, size = 'card' }: ProductPricePro
         >
           <span className="font-semibold tabular-nums">{formatPrice(pricing.price)}</span> con
           Mercado Pago
+        </span>
+      )}
+      {installments !== null && (
+        <span className={cn('font-semibold text-primary', isDetail ? 'text-sm' : 'text-xs')}>
+          {installments}
         </span>
       )}
     </div>

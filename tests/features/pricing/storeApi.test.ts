@@ -39,6 +39,49 @@ describe('fetchStoreQuotes', () => {
     expect(init.headers).toMatchObject({ 'x-api-key': 'clave' });
   });
 
+  it('should read the interest-free installments the ERP enables per product', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          products: [
+            erpProduct('ROBOT-1', { interest_free_installments: 3 }),
+            erpProduct('SNS-001', { interest_free_installments: null }),
+            erpProduct('CO-ZB-01'),
+          ],
+        }),
+      ),
+    );
+
+    const quotes = await fetchStoreQuotes(['ROBOT-1', 'SNS-001', 'CO-ZB-01'], CONFIG);
+
+    expect(quotes.map((quote) => quote.interestFreeInstallments)).toEqual([
+      3,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it('should ignore installments that are not a positive whole number', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          products: [
+            erpProduct('A', { interest_free_installments: '3' }),
+            erpProduct('B', { interest_free_installments: 0 }),
+            erpProduct('C', { interest_free_installments: 2.5 }),
+          ],
+        }),
+      ),
+    );
+
+    const quotes = await fetchStoreQuotes(['A', 'B', 'C'], CONFIG);
+
+    expect(quotes).toHaveLength(3);
+    expect(quotes.every((quote) => quote.interestFreeInstallments === undefined)).toBe(true);
+  });
+
   it('should split more than 200 SKUs into several requests', async () => {
     const fetchMock = vi
       .fn()

@@ -323,6 +323,26 @@ describe('ProductDetailPage', () => {
     ).toBeInTheDocument();
   });
 
+  describe('cuotas sin interés', () => {
+    it('should announce the interest-free installments of the product', () => {
+      erpPricing = {
+        price: 700000,
+        transferPrice: null,
+        availability: 'available',
+        interestFreeInstallments: 3,
+      };
+      renderAt('/productos/p-2');
+
+      expect(screen.getByText('Hasta 3 cuotas sin interés')).toBeInTheDocument();
+    });
+
+    it('should not mention installments when the product has none', () => {
+      renderAt('/productos/p-2');
+
+      expect(screen.queryByText(/cuotas sin interés/i)).not.toBeInTheDocument();
+    });
+  });
+
   describe('ahorro por transferencia', () => {
     it('should show how much the transfer saves and the discount badge', () => {
       erpPricing = { price: 31000, transferPrice: 29500, availability: 'available' };

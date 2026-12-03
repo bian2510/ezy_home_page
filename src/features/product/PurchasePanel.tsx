@@ -3,7 +3,8 @@
 // Mismas reglas que siempre: precio y stock del ERP, tope por stock, "Consultar
 // por WhatsApp" sin stock o sin precio. Nuevo del rediseño: "Ahorrás $ X
 // pagando por transferencia" (la diferencia real entre los dos precios) en vez
-// de un precio tachado. Sin cuotas, envío ni variantes (usuario, 2026-11-03).
+// de un precio tachado. Sin envío ni variantes (usuario, 2026-11-03). Las cuotas
+// sin interés las muestra `ProductPrice` cuando el ERP las habilita (ADR-031).
 import type { RefObject } from 'react';
 import type { Product } from '@/types';
 import QuantitySelector from '@/components/ui/QuantitySelector';
