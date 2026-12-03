@@ -143,8 +143,15 @@ describe('paginación del catálogo', () => {
   });
 
   it('should hide the pagination when everything fits in one page', async () => {
-    const category = 'Seguridad';
-    const inCategory = activeProducts.filter((p) => p.category === category).length;
+    // La categoría más chica del catálogo real: fijar una a mano rompe el
+    // test cada vez que esa categoría pasa de una página.
+    const counts = new Map<string, number>();
+    for (const p of activeProducts) {
+      if (p.category) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    }
+    const smallest = [...counts].sort((a, b) => a[1] - b[1])[0];
+    if (!smallest) throw new Error('el catálogo no tiene categorías');
+    const [category, inCategory] = smallest;
     expect(inCategory).toBeLessThanOrEqual(PER_PAGE);
 
     await renderAt(`/catalogo?category=${category}`);
