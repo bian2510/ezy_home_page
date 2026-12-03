@@ -112,6 +112,33 @@ describe('ProductCard', () => {
     expect(screen.queryByText(/llegaste al máximo/i)).not.toBeInTheDocument();
   });
 
+  it('should announce the interest-free installments the ERP enables for the product', () => {
+    currentPricing = { ...AVAILABLE, interestFreeInstallments: 3 };
+
+    renderWithProviders(<ProductCard product={buildProduct()} />);
+
+    expect(screen.getByText('Hasta 3 cuotas sin interés')).toBeInTheDocument();
+  });
+
+  it('should not mention installments when the product has none', () => {
+    renderWithProviders(<ProductCard product={buildProduct()} />);
+
+    expect(screen.queryByText(/cuotas/i)).not.toBeInTheDocument();
+  });
+
+  it('should not announce installments for a product without stock', () => {
+    currentPricing = {
+      price: 21000,
+      transferPrice: null,
+      availability: 'out_of_stock',
+      interestFreeInstallments: 3,
+    };
+
+    renderWithProviders(<ProductCard product={buildProduct()} />);
+
+    expect(screen.queryByText(/cuotas/i)).not.toBeInTheDocument();
+  });
+
   it('should render the product name and the ERP price', () => {
     currentPricing = { price: 21000, transferPrice: null, availability: 'available' };
     const product = buildProduct({ name: 'Foco Inteligente RGBW' });

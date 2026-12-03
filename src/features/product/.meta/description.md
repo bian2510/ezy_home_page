@@ -23,5 +23,6 @@ incluido) y las arma.
 
 ## Constraints
 
-- Nada que no tengamos: sin cuotas, envío, "Más vendido", ofertas inventadas, chips de especificaciones ni variantes (usuario, 2026-11-03)
+- Nada que no tengamos: sin envío, "Más vendido", ofertas inventadas, chips de especificaciones ni variantes (usuario, 2026-11-03)
+- Cuotas solo las que habilita el ERP por producto: "Hasta N cuotas sin interés" debajo del precio, vía `pricing` (ADR-031 del ERP, 2026-12-03)
 - No llama al backend: precio y stock llegan por `pricing`

@@ -14,6 +14,9 @@ export interface StoreQuote {
   priceTransfer: number;
   stock: number;
   available: boolean;
+  /** Cuotas sin interés con Mercado Pago (ADR-031 del ERP): MP ofrece de 2
+   *  hasta este número. Sin cuotas, no viene. */
+  interestFreeInstallments?: number;
 }
 
 /** El ERP rechaza más de 200 SKU por pedido. */
@@ -25,7 +28,13 @@ interface ErpProduct {
   price_transfer: number;
   stock: number;
   available: boolean;
+  /** `null` o ausente si el producto no tiene cuotas (ERP anterior a ADR-031). */
+  interest_free_installments?: unknown;
 }
+
+/** Solo un entero positivo es un número de cuotas; cualquier otra cosa, ninguna. */
+const installmentsOf = (value: unknown): number | undefined =>
+  typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : undefined;
 
 const isErpProduct = (value: unknown): value is ErpProduct => {
   if (typeof value !== 'object' || value === null) return false;
@@ -39,13 +48,17 @@ const isErpProduct = (value: unknown): value is ErpProduct => {
   );
 };
 
-const toQuote = (entry: ErpProduct): StoreQuote => ({
-  sku: entry.sku,
-  priceMp: entry.price_mp,
-  priceTransfer: entry.price_transfer,
-  stock: entry.stock,
-  available: entry.available,
-});
+const toQuote = (entry: ErpProduct): StoreQuote => {
+  const quote: StoreQuote = {
+    sku: entry.sku,
+    priceMp: entry.price_mp,
+    priceTransfer: entry.price_transfer,
+    stock: entry.stock,
+    available: entry.available,
+  };
+  const installments = installmentsOf(entry.interest_free_installments);
+  return installments === undefined ? quote : { ...quote, interestFreeInstallments: installments };
+};
 
 const chunk = (skus: string[]): string[][] => {
   const chunks: string[][] = [];

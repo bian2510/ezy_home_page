@@ -21,6 +21,11 @@ de precios ni ofertas.
 - La card y el detalle muestran el precio con Mercado Pago y, debajo, "$X con
   transferencia" cuando es menor. El carrito y el mensaje de WhatsApp usan esos
   mismos precios.
+- **Cuotas sin interés:** se activan por producto en el ERP (Productos →
+  "Cuotas sin interés en la tienda": hasta 3, 6 o 12; ADR-031 del ERP). El ERP
+  manda `interest_free_installments` y el sitio muestra "Hasta N cuotas sin
+  interés" debajo del precio, solo si el producto tiene stock. Mercado Pago
+  ofrece de 2 hasta N sin interés.
 
 | Qué devuelve el ERP para el SKU     | Qué ve el cliente                                       |
 | ----------------------------------- | ------------------------------------------------------- |

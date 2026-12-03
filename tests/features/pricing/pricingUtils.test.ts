@@ -38,6 +38,16 @@ describe('resolvePricing', () => {
     });
   });
 
+  it('should carry the interest-free installments of the SKU', () => {
+    const pricing = resolvePricing(
+      product,
+      'ready',
+      indexQuotes([quote({ interestFreeInstallments: 3 })]),
+    );
+
+    expect(pricing.interestFreeInstallments).toBe(3);
+  });
+
   it('should match the SKU ignoring case and surrounding spaces, like the ERP', () => {
     const pricing = resolvePricing(
       buildProduct({ sku: ' sns-001 ' }),

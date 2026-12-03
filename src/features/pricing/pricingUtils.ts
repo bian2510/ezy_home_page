@@ -36,12 +36,15 @@ export const resolvePricing = (
   const availability = quote.available ? 'available' : 'out_of_stock';
   const stock = Math.max(quote.stock, 0);
 
-  return {
+  const pricing: ProductPricing = {
     price: quote.priceMp,
     transferPrice: quote.priceTransfer < quote.priceMp ? quote.priceTransfer : null,
     availability,
     stock,
   };
+  return quote.interestFreeInstallments === undefined
+    ? pricing
+    : { ...pricing, interestFreeInstallments: quote.interestFreeInstallments };
 };
 
 /**
@@ -104,6 +107,17 @@ export const clampToStock = (pricing: ProductPricing, quantity: number): number 
 
 /** Solo se agrega al carrito lo que el ERP confirma con precio y stock. */
 export const isPurchasable = (availability: Availability): boolean => availability === 'available';
+
+/**
+ * Cartel de cuotas sin interés: "Hasta N cuotas sin interés", porque Mercado
+ * Pago ofrece de 2 hasta N (ADR-031 del ERP). `null` si no corresponde: el
+ * producto no tiene cuotas o no se puede comprar (sin stock o sin precio).
+ */
+export const installmentsLabel = (pricing: ProductPricing): string | null => {
+  const { interestFreeInstallments, availability } = pricing;
+  if (interestFreeInstallments === undefined || !isPurchasable(availability)) return null;
+  return `Hasta ${interestFreeInstallments} cuotas sin interés`;
+};
 
 /** Texto que reemplaza al botón de compra; `null` si no corresponde. */
 export const unavailableLabel = (availability: Availability): string | null => {
