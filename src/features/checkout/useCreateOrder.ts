@@ -12,9 +12,7 @@ export type OrderDraft = Omit<OrderRequest, 'idempotencyKey'>;
 export type SubmitResult = { order: StoreOrder } | { error: unknown };
 
 export type SubmitState =
-  | { status: 'idle' }
-  | { status: 'submitting' }
-  | { status: 'failed'; error: unknown };
+  { status: 'idle' } | { status: 'submitting' } | { status: 'failed'; error: unknown };
 
 /** Clave de intento: letras, números y guiones (lo que acepta el ERP). */
 const newAttemptKey = (): string =>

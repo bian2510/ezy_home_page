@@ -33,8 +33,7 @@ export interface ShippingAddress {
  * cotización por su token: el precio lo pone el ERP, nunca el sitio.
  */
 export type OrderDelivery =
-  | { method: 'pickup' }
-  | { method: 'carrier'; quoteToken: string; address: ShippingAddress };
+  { method: 'pickup' } | { method: 'carrier'; quoteToken: string; address: ShippingAddress };
 
 /** Lo que el sitio pide. Nunca lleva precios: los calcula el ERP. */
 export interface OrderRequest {
