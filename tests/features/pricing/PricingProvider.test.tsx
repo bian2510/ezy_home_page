@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { PricingProvider, usePricing } from '@/features/pricing';
@@ -26,7 +26,7 @@ const okResponse = () =>
   );
 
 describe('PricingProvider', () => {
-  let warnSpy: ReturnType<typeof vi.spyOn>;
+  let warnSpy: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
     vi.stubEnv('VITE_STORE_API_KEY', 'clave');
