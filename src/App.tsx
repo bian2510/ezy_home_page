@@ -20,31 +20,37 @@
 //
 // Solo la landing y el 404 viajan en el bundle inicial: son la primera pantalla
 // del visitante que llega de Instagram, y DOMAIN.md pide LCP < 2.5s en 4G. El
-// resto de las rutas se descarga al navegar.
+// resto de las rutas se descarga al navegar, con `importOrReload`: si el
+// visitante tiene abierta una versión de antes de un deploy, recarga el sitio.
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import RootLayout from '@/layouts/RootLayout';
+import { importOrReload } from '@/lib/importOrReload';
 import HomePage from '@/pages/HomePage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 const CatalogPage = lazy(() =>
-  import('@/features/catalog').then((m) => ({ default: m.CatalogPage })),
+  importOrReload(() => import('@/features/catalog').then((m) => ({ default: m.CatalogPage }))),
 );
-const CartPage = lazy(() => import('@/features/cart').then((m) => ({ default: m.CartPage })));
+const CartPage = lazy(() =>
+  importOrReload(() => import('@/features/cart').then((m) => ({ default: m.CartPage }))),
+);
 const CheckoutPage = lazy(() =>
-  import('@/features/checkout').then((m) => ({ default: m.CheckoutPage })),
+  importOrReload(() => import('@/features/checkout').then((m) => ({ default: m.CheckoutPage }))),
 );
-const OrderPage = lazy(() => import('@/features/checkout').then((m) => ({ default: m.OrderPage })));
+const OrderPage = lazy(() =>
+  importOrReload(() => import('@/features/checkout').then((m) => ({ default: m.OrderPage }))),
+);
 const BlogListPage = lazy(() =>
-  import('@/features/blog').then((m) => ({ default: m.BlogListPage })),
+  importOrReload(() => import('@/features/blog').then((m) => ({ default: m.BlogListPage }))),
 );
 const BlogPostPage = lazy(() =>
-  import('@/features/blog').then((m) => ({ default: m.BlogPostPage })),
+  importOrReload(() => import('@/features/blog').then((m) => ({ default: m.BlogPostPage }))),
 );
-const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage'));
-const QuienesSomosPage = lazy(() => import('@/pages/QuienesSomosPage'));
-const ComoComprarPage = lazy(() => import('@/pages/ComoComprarPage'));
-const ContactoPage = lazy(() => import('@/pages/ContactoPage'));
+const ProductDetailPage = lazy(() => importOrReload(() => import('@/pages/ProductDetailPage')));
+const QuienesSomosPage = lazy(() => importOrReload(() => import('@/pages/QuienesSomosPage')));
+const ComoComprarPage = lazy(() => importOrReload(() => import('@/pages/ComoComprarPage')));
+const ContactoPage = lazy(() => importOrReload(() => import('@/pages/ContactoPage')));
 
 function RouteFallback() {
   return (
